@@ -1,38 +1,38 @@
-# My Integration App
+# Ứng dụng Tích hợp của Tôi
 
-A Node.js application that integrates with various services including Google Calendar, Gmail, and LinkedIn. This app provides a server-based solution for managing integrations and can run as a Windows service.
+Một ứng dụng Node.js tích hợp với các dịch vụ khác nhau bao gồm Google Calendar, Gmail và LinkedIn. Ứng dụng này cung cấp giải pháp dựa trên server để quản lý tích hợp và có thể chạy như một dịch vụ Windows.
 
-## Features
+## Tính năng
 
-- **Google Calendar Integration**: Manage calendar events via `calendar.js`
-- **Gmail Integration**: Handle email operations via `gmail.js`
-- **LinkedIn Integration**: Connect with LinkedIn services via `linkedin.js`
-- **Express Server**: RESTful API server running on port 3000 (configurable)
-- **Windows Service Support**: Can be installed as a Windows service using `node-windows`
+- **Tích hợp Google Calendar**: Quản lý sự kiện lịch qua `calendar.js`
+- **Tích hợp Gmail**: Xử lý các thao tác email qua `gmail.js`
+- **Tích hợp LinkedIn**: Kết nối với các dịch vụ LinkedIn qua `linkedin.js`
+- **Máy chủ Express**: Máy chủ API RESTful chạy trên cổng 3000 (có thể cấu hình)
+- **Hỗ trợ dịch vụ Windows**: Có thể cài đặt như một dịch vụ Windows bằng `node-windows`
 
-## Prerequisites
+## Yêu cầu tiên quyết
 
-- Node.js (v14 or higher)
+- Node.js (v14 trở lên)
 - npm
-- Google API credentials (for Google services)
-- Windows OS (for service installation)
+- Thông tin xác thực Google API (cho các dịch vụ Google)
+- Hệ điều hành Windows (để cài đặt dịch vụ)
 
-## Installation
+## Cài đặt
 
-1. Clone the repository:
+1. Sao chép kho lưu trữ:
    ```bash
    git clone https://github.com/Trantoan-blip/SOA.git
    cd SOA/src
    ```
 
-2. Install dependencies:
+2. Cài đặt các phụ thuộc:
    ```bash
    npm install
    ```
 
-3. Set up environment variables:
-   - Copy `.env.example` to `.env` (if available) or create `.env` file
-   - Add your API keys and configuration:
+3. Thiết lập biến môi trường:
+   - Sao chép `.env.example` thành `.env` (nếu có) hoặc tạo file `.env`
+   - Thêm các khóa API và cấu hình của bạn:
      ```
      GOOGLE_CLIENT_ID=your_google_client_id
      GOOGLE_CLIENT_SECRET=your_google_client_secret
@@ -40,71 +40,71 @@ A Node.js application that integrates with various services including Google Cal
      PORT=3000
      ```
 
-## Usage
+## Sử dụng
 
-### Development
+### Phát triển
 ```bash
 npm run dev
 ```
 
-### Production
+### Sản xuất
 ```bash
 npm start
 ```
 
-The server will start on the configured port (default: 3000).
+Máy chủ sẽ khởi động trên cổng đã cấu hình (mặc định: 3000).
 
-## API Endpoints
+## Điểm cuối API
 
-- `GET /` - Health check
-- Additional endpoints defined in `server.js` and integration modules
+- `GET /` - Kiểm tra sức khỏe
+- Các điểm cuối bổ sung được định nghĩa trong `server.js` và các module tích hợp
 
-## Windows Service Installation
+## Cài đặt dịch vụ Windows
 
-To install as a Windows service:
+Để cài đặt như một dịch vụ Windows:
 
-1. Run the installation script:
+1. Chạy script cài đặt:
    ```bash
    node install-service.js
    ```
 
-2. The service will be installed and can be managed via Windows Services panel.
+2. Dịch vụ sẽ được cài đặt và có thể được quản lý qua bảng điều khiển Dịch vụ Windows.
 
-## Project Structure
+## Cấu trúc dự án
 
 ```
 src/
-├── server.js              # Main Express server
-├── calendar.js            # Google Calendar integration
-├── gmail.js               # Gmail integration
-├── linkedin.js            # LinkedIn integration
-├── install-service.js     # Windows service installer
-├── package.json           # Dependencies and scripts
-├── .env                   # Environment variables (not committed)
-├── .gitignore             # Git ignore rules
-└── daemon/                # Windows service files
+├── server.js              # Máy chủ Express chính
+├── calendar.js            # Tích hợp Google Calendar
+├── gmail.js               # Tích hợp Gmail
+├── linkedin.js            # Tích hợp LinkedIn
+├── install-service.js     # Trình cài đặt dịch vụ Windows
+├── package.json           # Phụ thuộc và script
+├── .env                   # Biến môi trường (không commit)
+├── .gitignore             # Quy tắc git ignore
+└── daemon/                # File dịch vụ Windows
     ├── myintegrationapp.exe
     ├── myintegrationapp.exe.config
     └── myintegrationapp.xml
 ```
 
-## Configuration
+## Cấu hình
 
-Configure the application using environment variables in `.env`:
+Cấu hình ứng dụng bằng biến môi trường trong `.env`:
 
-- `PORT`: Server port (default: 3000)
-- `GOOGLE_CLIENT_ID`: Google API client ID
-- `GOOGLE_CLIENT_SECRET`: Google API client secret
-- `LINKEDIN_API_KEY`: LinkedIn API key
+- `PORT`: Cổng máy chủ (mặc định: 3000)
+- `GOOGLE_CLIENT_ID`: ID khách hàng Google API
+- `GOOGLE_CLIENT_SECRET`: Bí mật khách hàng Google API
+- `LINKEDIN_API_KEY`: Khóa API LinkedIn
 
-## Contributing
+## Đóng góp
 
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Create a Pull Request
+1. Fork kho lưu trữ
+2. Tạo nhánh tính năng
+3. Commit các thay đổi của bạn
+4. Push lên nhánh
+5. Tạo Pull Request
 
-## License
+## Giấy phép
 
-This project is licensed under the MIT License.
+Dự án này được cấp phép theo Giấy phép MIT.
